@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookHeaven | Poetry</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin:0; background:#f0f8f8; }
+.navbar { display:flex; justify-content:space-between; align-items:center; padding:15px 30px; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,0.1); position:sticky; top:0; z-index:1000; }
+.navbar .logo h1 { display:inline-block; margin-left:10px; font-size:1.5rem; color:#333; }
+.navbar nav ul { display:flex; list-style:none; gap:20px; }
+.navbar nav ul li a { text-decoration:none; color:#333; font-weight:500; transition:color 0.3s; }
+.navbar nav ul li a:hover { color:#20B2AA; }
+.auth-buttons .btn { padding:6px 15px; margin-left:10px; border-radius:5px; text-decoration:none; font-weight:bold; transition:background 0.3s; }
+.btn-primary { background-color:#20B2AA; color:#fff; }
+.btn-primary:hover { background-color:#1e9d96; }
+
+.hero { background:linear-gradient(to right,#d0f0f0,#e0faf9); text-align:center; padding:60px 20px; border-bottom:2px solid #20B2AA20; }
+.hero h1 { font-size:3rem; color:#20B2AA; margin-bottom:15px; }
+.hero p { font-size:1.2rem; color:#555; margin-bottom:20px; }
+
+.books-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:25px; padding:40px 20px; }
+.books-grid .book-card { background:#fff; border-radius:15px; overflow:hidden; text-align:center; box-shadow:0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; }
+.books-grid .book-card:hover { transform:translateY(-5px) scale(1.03); box-shadow:0 15px 25px rgba(0,0,0,0.2); }
+.books-grid img { width:100%; height:250px; object-fit:cover; border-bottom:2px solid #20B2AA20; }
+.books-grid h3 { margin:10px 0 5px; font-size:1.2rem; color:#333; }
+.books-grid p { margin:0 0 10px; font-weight:bold; color:#20B2AA; }
+.books-grid button { background-color:#20B2AA; color:white; border:none; padding:8px 15px; margin-bottom:10px; border-radius:5px; cursor:pointer; transition:background 0.3s; }
+.books-grid button:hover { background-color:#1e9d96; }
+
+.footer { text-align:center; padding:25px; background:#333; color:#fff; margin-top:50px; }
+.footer a { color:#20B2AA; text-decoration:none; margin:0 5px; }
+</style>
+</head>
+<body>
+<header class="navbar">
+  <div class="logo"><img src="[YOUR_LOGO_LINK]" alt="BookHeaven Logo"><h1>BookHeaven</h1></div>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="categories.html">Categories</a></li>
+      <li><a href="book.html">Books</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="Add cart.html">Search</a></li>
+    </ul>
+  </nav>
+  <div class="auth-buttons"><a href="signin.html" class="btn">Sign In</a><a href="signup.html" class="btn btn-primary">Sign Up</a></div>
+</header>
+
+<section class="hero">
+  <h1>Poetry Books</h1>
+  <p>Immerse yourself in emotions, rhymes, and stories told beautifully through poetic words.</p>
+</section>
+
+<section class="books-grid">
+  <div class="book-card">
+    <img src="https://picsum.photos/200/300?random=501" alt="Whispers of Soul">
+    <h3>Whispers of Soul</h3>
+    <p>₹420</p>
+    <button onclick="addToCart('Whispers of Soul',420)">Add to Cart</button>
+  </div>
+  <div class="book-card">
+    <img src="https://picsum.photos/200/300?random=502" alt="Poetic Dreams">
+    <h3>Poetic Dreams</h3>
+    <p>₹480</p>
+    <button onclick="addToCart('Poetic Dreams',480)">Add to Cart</button>
+  </div>
+  <div class="book-card">
+    <img src="https://picsum.photos/200/300?random=503" alt="Rhyme & Rhythm">
+    <h3>Rhyme & Rhythm</h3>
+    <p>₹450</p>
+    <button onclick="addToCart('Rhyme & Rhythm',450)">Add to Cart</button>
+  </div>
+  <div class="book-card">
+    <img src="https://picsum.photos/200/300?random=504" alt="Heartbeats">
+    <h3>Heartbeats</h3>
+    <p>₹500</p>
+    <button onclick="addToCart('Heartbeats',500)">Add to Cart</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>&copy; 2025 BookHeaven | All Rights Reserved</p>
+  <div class="social-links"><a href="#">Facebook</a> | <a href="#">Twitter</a> | <a href="#">Instagram</a></div>
+</footer>
+
+<script>
+function addToCart(name, price){
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  cart.push({name, price});
+  localStorage.setItem('cart', JSON.stringify(cart));
+  window.location.href = "cart.html";
+}
+function addToCart(name, price, imgUrl) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push({ name, price, imgUrl });
+    localStorage.setItem('cart', JSON.stringify(cart));
+    // Redirect to cart page
+    window.location.href = "cart.html";
+}
+
+</script>
+</body>
+</html>

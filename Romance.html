@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookHeaven | Romance</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-rjfpqZ6PchGRj6xkW0N9Y3Pq6ydEv3w0VxWjE3ivh0sO97YOmf3r0rYH3Fh6Yq0Lk9v4/ChxVbT2xD6hN0fhFQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #f8f9fa;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar .logo h1 {
+      display: inline-block;
+      margin-left: 10px;
+      font-size: 1.5rem;
+      color: #333;
+    }
+    .navbar nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+    .navbar nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .navbar nav ul li a:hover {
+      color: #ff6b6b;
+    }
+    .auth-buttons .btn {
+      padding: 6px 15px;
+      margin-left: 10px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .btn-primary {
+      background-color: #ff6b6b;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background-color: #ff4757;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(to right, #ffe6f0, #fff0f5);
+      text-align: center;
+      padding: 60px 20px;
+      border-bottom: 2px solid #ff6b6b20;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      color: #ff6b6b;
+      margin-bottom: 15px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    /* Books Grid */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 25px;
+      padding: 40px 20px;
+    }
+    .books-grid .book-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .books-grid .book-card:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    }
+    .books-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-bottom: 2px solid #ff6b6b20;
+    }
+    .books-grid h3 {
+      margin: 10px 0 5px;
+      font-size: 1.2rem;
+      color: #333;
+    }
+    .books-grid p {
+      margin: 0 0 10px;
+      font-weight: bold;
+      color: #ff6b6b;
+    }
+    .books-grid button {
+      background-color: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .books-grid button:hover {
+      background-color: #ff4757;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 25px;
+      background: #333;
+      color: #fff;
+      margin-top: 50px;
+    }
+    .footer a {
+      color: #ff6b6b;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="[YOUR_LOGO_LINK]" alt="BookHeaven Logo">
+      <h1>BookHeaven</h1>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="book.html">Books</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="cart.html">Add Cart</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <a href="signin.html" class="btn">Sign In</a>
+      <a href="signup.html" class="btn btn-primary">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Romance Books</h1>
+    <p>Fall in love with stories full of passion, heart, and unforgettable moments.</p>
+  </section>
+
+  <!-- Books Grid -->
+  <section class="books-grid">
+    <div class="book-card">
+      <img src="assets/book-6.png" alt="Romance Book 1">
+      <h3>Love in Paris</h3>
+      <p>₹499</p>
+      <button onclick="addToCart('Love in Paris', 499)">Add to Cart</button>
+    </div>
+    <div class="book-card">
+      <img src="assets/book-19.png" alt="Romance Book 2">
+      <h3>Hearts Entwined</h3>
+      <p>₹599</p>
+      <button onclick="addToCart('Hearts Entwined', 599)">Add to Cart</button>
+    </div>
+    <div class="book-card">
+      <img src="assets/book-18.png" alt="Romance Book 3">
+      <h3>Summer of Love</h3>
+      <p>₹450</p>
+      <button onclick="addToCart('Summer of Love', 450)">Add to Cart</button>
+    </div>
+    <div class="book-card">
+      <img src="assets/book-17.png" alt="Romance Book 4">
+      <h3>Forever Yours</h3>
+      <p>₹520</p>
+      <button onclick="addToCart('Forever Yours', 520)">Add to Cart</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 BookHeaven | All Rights Reserved</p>
+    <div class="social-links">
+      <a href="#">Facebook</a> | 
+      <a href="#">Twitter</a> | 
+      <a href="#">Instagram</a>
+    </div>
+  </footer>
+
+  <script>
+    function addToCart(name, price, imgUrl) {
+    // Get current cart or create empty array
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // Check if book is already in cart
+    const existingIndex = cart.findIndex(item => item.name === name);
+    if(existingIndex !== -1) {
+        // If already in cart, increase quantity
+        cart[existingIndex].quantity += 1;
+    } else {
+        // Add new book
+        cart.push({ name, price, imgUrl, quantity: 1 });
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert(`${name} added to cart!`);
+}
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookHeaven | Reviews</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-rjfpqZ6PchGRj6xkW0N9Y3Pq6ydEv3w0VxWjE3ivh0sO97YOmf3r0rYH3Fh6Yq0Lk9v4/ChxVbT2xD6hN0fhFQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #1a1a1a;
+      padding: 15px 30px;
+      color: white;
+    }
+    .navbar .logo h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: #ff6b6b;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    .nav-links li a:hover {
+      color: #ff6b6b;
+    }
+    .auth-buttons a {
+      margin-left: 10px;
+      padding: 7px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .auth-buttons .btn {
+      background-color: #555;
+      color: white;
+    }
+    .auth-buttons .btn-primary {
+      background-color: #ff6b6b;
+      color: white;
+    }
+    .auth-buttons a:hover {
+      opacity: 0.8;
+    }
+
+    /* Hero Section */
+    .hero-reviews {
+      background: linear-gradient(to right, #e6f7ff, #f9f9f9);
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .hero-reviews h1 {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    .hero-reviews p {
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    /* Reviews Grid */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+    }
+    .review-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+      padding-bottom: 15px;
+    }
+    .review-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .review-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    .review-card h3 {
+      margin: 10px 0 5px;
+      color: #333;
+    }
+    .review-card .author {
+      font-size: 0.9rem;
+      color: #777;
+      margin-bottom: 10px;
+    }
+    .review-card .stars {
+      color: #ff6b6b;
+      margin-bottom: 10px;
+    }
+    .review-card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin: 0 10px 10px;
+    }
+    .review-card button {
+      background-color: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .review-card button:hover {
+      background-color: #ff4757;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #1a1a1a;
+      color: white;
+      text-align: center;
+      padding: 25px 20px;
+    }
+    .footer .social-links a {
+      color: #ff6b6b;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <h1>BookHeaven</h1>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="book.html">Books</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="search.html">Search</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <a href="signin.html" class="btn">Sign In</a>
+      <a href="signup.html" class="btn-primary">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-reviews">
+    <h1>Book Reviews</h1>
+    <p>Read what others are saying about our books before you buy.</p>
+  </section>
+
+  <!-- Reviews Grid -->
+  <section class="reviews-grid">
+    <div class="review-card">
+      <img src="assets/book-11.png" alt="Book 1">
+      <h3>Bound by Ink</h3>
+      <div class="author">by Alex Michaelides</div>
+      <div class="stars">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+        <i class="far fa-star"></i>
+      </div>
+      <p>"A thrilling page-turner! The story keeps you hooked till the last page."</p>
+      <button onclick="addToCart('Bound by Ink', 499)">Add to Cart</button>
+    </div>
+
+    <div class="review-card">
+      <img src="assets/book-13.png" alt="Book 2">
+      <h3>The Hidden Truth</h3>
+      <div class="author">by Samantha Clark</div>
+      <div class="stars">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="far fa-star"></i>
+      </div>
+      <p>"Absolutely loved it! A mysterious story that keeps you guessing."</p>
+      <button onclick="addToCart('The Hidden Truth', 599)">Add to Cart</button>
+    </div>
+
+    <div class="review-card">
+      <img src="assets/book-10.png" alt="Book 3">
+      <h3>Whispers of the Night</h3>
+      <div class="author">by Emily Rose</div>
+      <div class="stars">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+        <i class="far fa-star"></i>
+        <i class="far fa-star"></i>
+      </div>
+      <p>"An interesting read, but a bit slow in the middle chapters."</p>
+      <button onclick="addToCart('Whispers of the Night', 399)">Add to Cart</button>
+    </div>
+
+    <div class="review-card">
+      <img src="assets/book-9.png" alt="Book 4">
+      <h3>Lost Kingdom</h3>
+      <div class="author">by Robert Gray</div>
+      <div class="stars">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <p>"Epic and breathtaking! A must-read for fantasy lovers."</p>
+      <button onclick="addToCart('Lost Kingdom', 450)">Add to Cart</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 BookHeaven | All Rights Reserved</p>
+    <div class="social-links">
+      <a href="#">Facebook</a>
+      <a href="#">Twitter</a>
+      <a href="#">Instagram</a>
+    </div>
+  </footer>
+
+  <script>
+    // Add to Cart function
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ name, price });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      window.location.href = "cart.html"; // redirect to cart
+    }
+  </script>
+</body>
+</html>

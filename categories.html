@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookHeaven | Categories</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-rjfpqZ6PchGRj6xkW0N9Y3Pq6ydEv3w0VxWjE3ivh0sO97YOmf3r0rYH3Fh6Yq0Lk9v4/ChxVbT2xD6hN0fhFQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar .logo h1 {
+      display: inline-block;
+      margin-left: 10px;
+      font-size: 1.5rem;
+      color: #333;
+    }
+    .navbar nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+    .navbar nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .navbar nav ul li a:hover {
+      color: #ff6b6b;
+    }
+    .auth-buttons .btn {
+      padding: 6px 15px;
+      margin-left: 10px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .btn-primary {
+      background-color: #ff6b6b;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background-color: #ff4757;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 20px;
+      background: linear-gradient(to right, #e6f7ff, #f9f9f9);
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    /* Categories Grid */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+    }
+    .category-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      padding: 20px;
+    }
+    .category-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .category-card i {
+      font-size: 2.5rem;
+      color: #ff6b6b;
+      margin-bottom: 10px;
+    }
+    .category-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #333;
+    }
+
+    /* Featured Books in Category */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 30px 20px;
+    }
+    .books-grid .book-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .books-grid .book-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .books-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    .books-grid h3 {
+      margin: 10px 0 5px;
+      font-size: 1.1rem;
+      color: #333;
+    }
+    .books-grid p {
+      margin: 0 0 10px;
+      font-weight: bold;
+      color: #ff6b6b;
+    }
+    .books-grid button {
+      background-color: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .books-grid button:hover {
+      background-color: #ff4757;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      background: #333;
+      color: #fff;
+      margin-top: 50px;
+    }
+    .footer a {
+      color: #ff6b6b;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="[YOUR_LOGO_LINK]" alt="BookHeaven Logo">
+      <h1>BookHeaven</h1>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="book.html">Books</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="cart.html">Add cart</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <a href="signin.html" class="btn">Sign In</a>
+      <a href="signup.html" class="btn btn-primary">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Explore Categories</h1>
+    <p>Find books from your favorite genres and dive into a world of stories.</p>
+  </section>
+
+  <!-- Categories Grid -->
+  <section class="categories-grid">
+    <div class="category-card" onclick="window.location.href='romance.html'">
+      <i class="fas fa-heart"></i>
+      <h3>Romance</h3>
+    </div>
+    <div class="category-card" onclick="window.location.href='thriller.html'">
+      <i class="fas fa-bolt"></i>
+      <h3>Thriller</h3>
+    </div>
+    <div class="category-card" onclick="window.location.href='mystery.html'">
+      <i class="fas fa-user-secret"></i>
+      <h3>Mystery</h3>
+    </div>
+    <div class="category-card" onclick="window.location.href='horror.html'">
+      <i class="fas fa-ghost"></i>
+      <h3>Horror</h3>
+    </div>
+    <div class="category-card" onclick="window.location.href='poetry.html'">
+      <i class="fas fa-feather-alt"></i>
+      <h3>Poetry</h3>
+    </div>
+  </section>
+
+  <!-- Sample Books in Categories -->
+  <section class="books-grid">
+    <h2 style="grid-column:1/-1; text-align:center;">Featured Books</h2>
+    <div class="book-card">
+      <img src="https://picsum.photos/200/300?random=1" alt="Book 1">
+      <h3>Bound by Ink</h3>
+      <p>₹499</p>
+      <button onclick="addToCart('Bound by Ink', 499)">Add to Cart</button>
+    </div>
+    <div class="book-card">
+      <img src="https://picsum.photos/200/300?random=2" alt="Book 2">
+      <h3>The Hidden Truth</h3>
+      <p>₹599</p>
+      <button onclick="addToCart('The Hidden Truth', 599)">Add to Cart</button>
+    </div>
+    <div class="book-card">
+      <img src="https://picsum.photos/200/300?random=3" alt="Book 3">
+      <h3>Whispers of the Night</h3>
+      <p>₹399</p>
+      <button onclick="addToCart('Whispers of the Night', 399)">Add to Cart</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 BookHeaven | All Rights Reserved</p>
+    <div class="social-links">
+      <a href="#">Facebook</a> | 
+      <a href="#">Twitter</a> | 
+      <a href="#">Instagram</a>
+    </div>
+  </footer>
+
+  <script>
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ name, price });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      window.location.href = "cart.html";
+    }
+    function addToCart(name, price, imgUrl) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push({ name, price, imgUrl });
+    localStorage.setItem('cart', JSON.stringify(cart));
+    // Redirect to cart page
+    window.location.href = "cart.html";
+}
+
+  </script>
+</body>
+</html>

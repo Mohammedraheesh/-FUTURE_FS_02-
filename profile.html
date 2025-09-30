@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookHeaven | Profile</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+    color: #1c1c1c; /* Darker main text */
+  }
+  .navbar, .footer {
+    background-color: #1f1f1f;
+    color: #ffffff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .navbar a, .footer a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 15px;
+  }
+  .profile-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    color: #1c1c1c; /* Darker font */
+  }
+  h2 {
+    margin-top: 0;
+    color: #333; /* Dark heading */
+  }
+  h3 {
+    color: #444; /* Slightly lighter than h2 */
+  }
+  .profile-info p, .order-item span {
+    color: #1c1c1c; /* Darker for readability */
+  }
+  .order-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+  }
+  .btn {
+    background-color: #ff6b6b;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+    text-decoration: none;
+  }
+  .btn:hover {
+    background-color: #ff4757;
+  }
+</style>
+
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <h1>BookHeaven</h1>
+    </div>
+    <div class="auth-buttons" id="auth-buttons">
+      <a href="signin.html" class="btn" id="signin-btn">Sign In</a>
+      <a href="signup.html" class="btn btn-primary" id="signup-btn">Sign Up</a>
+    </div>
+  </header>
+
+  <div class="profile-container">
+    <h2>Profile</h2>
+    <div class="profile-info">
+      <h3>Personal Details</h3>
+      <p><strong>Name:</strong> <span id="user-name"></span></p>
+      <p><strong>Email:</strong> <span id="user-email"></span></p>
+    </div>
+
+    <div class="order-history">
+      <h3>Order History / Cart</h3>
+      <div id="cart-items"></div>
+    </div>
+
+    <button class="btn" id="logout-btn">Logout</button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 BookHeaven | All Rights Reserved</p>
+    <div class="social-links">
+      <a href="#">Facebook</a>
+      <a href="#">Twitter</a>
+      <a href="#">Instagram</a>
+    </div>
+  </footer>
+
+  <script>
+    const loggedUser = JSON.parse(localStorage.getItem('loggedInUser'));
+
+    // Redirect to signin if not logged in
+    if(!loggedUser){
+      alert('Please login first!');
+      window.location.href = 'signin.html';
+    }
+
+    // Display user info
+    document.getElementById('user-name').textContent = loggedUser.name;
+    document.getElementById('user-email').textContent = loggedUser.email;
+
+    // Display cart / order history
+    const cartItemsDiv = document.getElementById('cart-items');
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    if(cart.length === 0){
+      cartItemsDiv.innerHTML = '<p>No items in cart yet.</p>';
+    } else {
+      cart.forEach(item => {
+        const div = document.createElement('div');
+        div.classList.add('order-item');
+        div.innerHTML = `<span>${item.name}</span> <span>₹${item.price}</span>`;
+        cartItemsDiv.appendChild(div);
+      });
+    }
+
+    // Logout functionality
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      localStorage.removeItem('loggedInUser');
+      window.location.href = 'signin.html';
+    });
+
+    // Update navbar for all pages
+    const authButtons = document.getElementById('auth-buttons');
+    if(loggedUser){
+      authButtons.innerHTML = `
+        <span style="margin-right:15px; font-weight:bold;">Hello, ${loggedUser.name}</span>
+        <a href="cart.html" class="btn">Cart</a>
+        <a href="profile.html" class="btn">Profile</a>
+        <button class="btn" id="logout-navbar">Logout</button>
+      `;
+
+      document.getElementById('logout-navbar').addEventListener('click', () => {
+        localStorage.removeItem('loggedInUser');
+        window.location.href = 'signin.html';
+      });
+    }
+  </script>
+</body>
+</html>

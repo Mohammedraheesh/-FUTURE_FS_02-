@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookHeaven | Cart</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin:0; background:#f0f8f8; }
+.navbar { display:flex; justify-content:space-between; align-items:center; padding:15px 30px; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,0.1); position:sticky; top:0; z-index:1000; }
+.navbar .logo h1 { display:inline-block; margin-left:10px; font-size:1.5rem; color:#333; }
+.navbar nav ul { display:flex; list-style:none; gap:20px; }
+.navbar nav ul li a { text-decoration:none; color:#333; font-weight:500; transition:color 0.3s; }
+.navbar nav ul li a:hover { color:#20B2AA; }
+.auth-buttons .btn { padding:6px 15px; margin-left:10px; border-radius:5px; text-decoration:none; font-weight:bold; transition:background 0.3s; }
+.btn-primary { background-color:#20B2AA; color:#fff; }
+.btn-primary:hover { background-color:#1e9d96; }
+
+.cart-section { max-width:1000px; margin:40px auto; padding:0 20px; }
+.cart-section h1 { text-align:center; color:#20B2AA; margin-bottom:30px; }
+
+.cart-table { width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+.cart-table th, .cart-table td { padding:15px; text-align:center; border-bottom:1px solid #ddd; }
+.cart-table th { background:#20B2AA; color:#fff; font-weight:500; }
+.cart-table td img { width:80px; height:100px; object-fit:cover; border-radius:5px; }
+.remove-btn { background:#ff6b6b; color:#fff; border:none; padding:6px 12px; border-radius:5px; cursor:pointer; transition:background 0.3s; }
+.remove-btn:hover { background:#ff4757; }
+
+.total-section { margin-top:20px; text-align:right; font-size:1.2rem; font-weight:bold; color:#333; }
+
+.checkout-btn { background-color:#20B2AA; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; transition:background 0.3s; float:right; margin-top:10px; }
+.checkout-btn:hover { background-color:#1e9d96; }
+
+.empty-cart { text-align:center; color:#555; margin-top:50px; font-size:1.2rem; }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo"><img src="[YOUR_LOGO_LINK]" alt="BookHeaven Logo"><h1>BookHeaven</h1></div>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="categories.html">Categories</a></li>
+      <li><a href="book.html">Books</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="Check-out.html"></a></li>
+    </ul>
+  </nav>
+  <div class="auth-buttons"><a href="signin.html" class="btn">Sign In</a><a href="signup.html" class="btn btn-primary">Sign Up</a></div>
+</header>
+
+<section class="cart-section">
+  <h1>Your Cart</h1>
+  <table class="cart-table" id="cart-table">
+    <thead>
+      <tr>
+        <th>Book</th>
+        <th>Title</th>
+        <th>Price (₹)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="cart-items">
+      <!-- Items will be dynamically added here -->
+    </tbody>
+  </table>
+  <div class="total-section" id="cart-total"></div>
+  <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+</section>
+
+<footer class="footer">
+  <p>&copy; 2025 BookHeaven | All Rights Reserved</p>
+  <div class="social-links"><a href="#">Facebook</a> | <a href="#">Twitter</a> | <a href="#">Instagram</a></div>
+</footer>
+
+<script>
+function renderCart() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const cartItems = document.getElementById('cart-items');
+  const cartTotal = document.getElementById('cart-total');
+  cartItems.innerHTML = '';
+
+  if(cart.length === 0) {
+    cartItems.innerHTML = '<tr><td colspan="4" class="empty-cart">Your cart is empty</td></tr>';
+    cartTotal.innerHTML = '';
+    return;
+  }
+
+  let total = 0;
+  cart.forEach((item, index) => {
+    total += item.price;
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td><img src="https://picsum.photos/80/100?random=${index+1}" alt="${item.name}"></td>
+      <td>${item.name}</td>
+      <td>${item.price}</td>
+      <td><button class="remove-btn" onclick="removeItem(${index})">Remove</button></td>
+    `;
+    cartItems.appendChild(row);
+  });
+
+  cartTotal.innerHTML = 'Total: ₹' + total;
+}
+
+function removeItem(index) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  cart.splice(index,1);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  renderCart();
+}
+
+function checkout() {
+  alert('Proceeding to checkout...');
+  // Here you can redirect to payment page or order summary
+  localStorage.removeItem('cart'); // Clear cart after checkout
+  renderCart();
+}
+
+// Render cart on page load
+document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+
+</body>
+</html>

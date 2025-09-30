@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookHeaven | Articles</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #1a1a1a;
+      padding: 15px 30px;
+      color: white;
+    }
+    .navbar .logo h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: #ff6b6b;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    .nav-links li a:hover {
+      color: #ff6b6b;
+    }
+    .auth-buttons a {
+      margin-left: 10px;
+      padding: 7px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .auth-buttons .btn {
+      background-color: #555;
+      color: white;
+    }
+    .auth-buttons .btn-primary {
+      background-color: #ff6b6b;
+      color: white;
+    }
+    .auth-buttons a:hover {
+      opacity: 0.8;
+    }
+
+    /* Hero Section */
+    .hero-articles {
+      background: linear-gradient(to right, #e6f7ff, #f9f9f9);
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .hero-articles h1 {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    .hero-articles p {
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    /* Articles Grid */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+    }
+    .article-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .article-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .article-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .article-card .article-content {
+      padding: 15px;
+    }
+    .article-card h3 {
+      margin: 10px 0;
+      color: #333;
+    }
+    .article-card p {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    .article-card .read-more {
+      display: inline-block;
+      padding: 7px 15px;
+      background-color: #ff6b6b;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .article-card .read-more:hover {
+      background-color: #ff4757;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #1a1a1a;
+      color: white;
+      text-align: center;
+      padding: 25px 20px;
+    }
+    .footer .social-links a {
+      color: #ff6b6b;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <h1>BookHeaven</h1>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="book.html">Books</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <a href="signin.html" class="btn">Sign In</a>
+      <a href="signup.html" class="btn-primary">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-articles">
+    <h1>Book Articles & Insights</h1>
+    <p>Explore the latest trends, book recommendations, and reading tips from our experts.</p>
+  </section>
+
+  <!-- Articles Grid -->
+  <section class="articles-grid">
+    <div class="article-card">
+      <img src="assets/book-14.png" alt="Article 1">
+      <div class="article-content">
+        <h3>10 Must-Read Romance Novels</h3>
+        <p>Discover timeless romance stories that will capture your heart and imagination.</p>
+        <a href="article-details.html" class="read-more">Read More</a>
+      </div>
+    </div>
+
+    <div class="article-card">
+      <img src="assets/book-15.png" alt="Article 2">
+      <div class="article-content">
+        <h3>Thriller Books That Keep You On Edge</h3>
+        <p>Explore gripping thrillers that are impossible to put down.</p>
+        <a href="article-details.html" class="read-more">Read More</a>
+      </div>
+    </div>
+
+    <div class="article-card">
+      <img src="assets/book-17.png" alt="Article 3">
+      <div class="article-content">
+        <h3>How to Start Reading Again</h3>
+        <p>Tips and tricks to get back into the habit of reading regularly.</p>
+        <a href="article-details.html" class="read-more">Read More</a>
+      </div>
+    </div>
+
+    <div class="article-card">
+      <img src="assets/book-19.png" alt="Article 4">
+      <div class="article-content">
+        <h3>Top Fantasy Worlds to Explore</h3>
+        <p>Dive into magical worlds and epic adventures that captivate readers.</p>
+        <a href="article-details.html" class="read-more">Read More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 BookHeaven | All Rights Reserved</p>
+    <div class="social-links">
+      <a href="#">Facebook</a>
+      <a href="#">Twitter</a>
+      <a href="#">Instagram</a>
+    </div>
+  </footer>
+</body>
+</html>

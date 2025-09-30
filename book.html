@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookHeaven | Books</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Hero / Top Books Grid */
+    .top-books {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .book-card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      background: #fff;
+    }
+    .book-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .book-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    .book-card h3 {
+      margin: 10px 0 5px;
+    }
+    .book-card p {
+      margin: 0 0 10px;
+      font-weight: bold;
+    }
+    .book-card button {
+      background-color: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .book-card button:hover {
+      background-color: #ff4757;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="[YOUR_LOGO_LINK]" alt="BookHeaven Logo">
+      <h1>BookHeaven</h1>
+    </div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <nav>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="cart.html">add cart</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <a href="signin.html" class="btn">Sign In</a>
+      <a href="signup.html" class="btn btn-primary">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- Hero Section: Top 10 Books -->
+  <section class="top-books-hero">
+    <h2 style="text-align:center; margin-top:20px;">Top 10 Books</h2>
+    <div class="top-books">
+      <!-- Book 1 -->
+      <div class="book-card">
+        <img src="assets/book-1.png" alt="Book 1">
+        <h3>Bound by Ink</h3>
+        <p>₹499</p>
+        <button onclick="addToCart('Bound by Ink', 499)">Add to Cart</button>
+      </div>
+      <!-- Book 2 -->
+      <div class="book-card">
+        <img src="assets/book-2.png" alt="Book 2">
+        <h3>The Hidden Truth</h3>
+        <p>₹599</p>
+        <button onclick="addToCart('The Hidden Truth', 599)">Add to Cart</button>
+      </div>
+      <!-- Book 3 -->
+      <div class="book-card">
+        <img src="assets/book-3.png" alt="Book 3">
+        <h3>Whispers of the Night</h3>
+        <p>₹399</p>
+        <button onclick="addToCart('Whispers of the Night', 399)">Add to Cart</button>
+      </div>
+      <!-- Book 4 -->
+      <div class="book-card">
+        <img src="assets/book-4.png" alt="Book 4">
+        <h3>Lost Kingdom</h3>
+        <p>₹450</p>
+        <button onclick="addToCart('Lost Kingdom', 450)">Add to Cart</button>
+      </div>
+      <!-- Book 5 -->
+      <div class="book-card">
+        <img src="assets/book-5.png" alt="Book 5">
+        <h3>Silent Shadows</h3>
+        <p>₹520</p>
+        <button onclick="addToCart('Silent Shadows', 520)">Add to Cart</button>
+      </div>
+      <!-- Book 6 -->
+      <div class="book-card">
+        <img src="assets/book-6.png" alt="Book 6">
+        <h3>Fate of Fire</h3>
+        <p>₹480</p>
+        <button onclick="addToCart('Fate of Fire', 480)">Add to Cart</button>
+      </div>
+      <!-- Book 7 -->
+      <div class="book-card">
+        <img src="assets/book-7.png" alt="Book 7">
+        <h3>Dreambound</h3>
+        <p>₹430</p>
+        <button onclick="addToCart('Dreambound', 430)">Add to Cart</button>
+      </div>
+      <!-- Book 8 -->
+      <div class="book-card">
+        <img src="assets/book-8.png" alt="Book 8">
+        <h3>The Crystal Curse</h3>
+        <p>₹550</p>
+        <button onclick="addToCart('The Crystal Curse', 550)">Add to Cart</button>
+      </div>
+      <!-- Book 9 -->
+      <div class="book-card">
+        <img src="assets/book-19.png" alt="Book 9">
+        <h3>Shadows Unfold</h3>
+        <p>₹470</p>
+        <button onclick="addToCart('Shadows Unfold', 470)">Add to Cart</button>
+      </div>
+      <!-- Book 10 -->
+      <div class="book-card">
+        <img src="assets/book-17.png" alt="Book 10">
+        <h3>Love in Paris</h3>
+        <p>₹510</p>
+        <button onclick="addToCart('Love in Paris', 510)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 BookHeaven | All Rights Reserved</p>
+    <div class="social-links">
+      <a href="#">Facebook</a> | 
+      <a href="#">Twitter</a> | 
+      <a href="#">Instagram</a>
+    </div>
+  </footer>
+
+  <script>
+    // Add to Cart function
+    function addToCart(bookName, price) {
+      // Save to localStorage (or you can send to backend)
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ name: bookName, price: price });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      // Redirect to cart page
+      window.location.href = "cart.html";
+    }
+    function addToCart(name, price, imgUrl) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push({ name, price, imgUrl });
+    localStorage.setItem('cart', JSON.stringify(cart));
+    // Redirect to cart page
+    window.location.href = "cart.html";
+}
+
+  </script>
+</body>
+</html>

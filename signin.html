@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookHeaven | Login / Signup</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #1a1a1a;
+      padding: 15px 30px;
+      color: white;
+    }
+    .navbar .logo h1 {
+      color: #ff6b6b;
+      margin: 0;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .auth-buttons a {
+      margin-left: 10px;
+      padding: 7px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .btn {
+      background-color: #555;
+      color: white;
+    }
+    .btn-primary {
+      background-color: #ff6b6b;
+      color: white;
+    }
+    .container {
+      max-width: 400px;
+      margin: 60px auto;
+      padding: 30px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .container input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .container button {
+      width: 100%;
+      padding: 10px;
+      background-color: #ff6b6b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .container button:hover {
+      background-color: #ff4757;
+    }
+    .switch-link {
+      text-align: center;
+      margin-top: 10px;
+    }
+    .switch-link a {
+      color: #ff6b6b;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo"><h1>BookHeaven</h1></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="book.html">Books</a></li>
+        <li><a href="categories.html">Categories</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons" id="auth-buttons">
+      <a href="signin.html" class="btn">Sign In</a>
+      <a href="signup.html" class="btn-primary">Sign Up</a>
+    </div>
+    <div class="auth-buttons" id="profile-buttons" style="display:none;">
+      <a href="profile.html" class="btn">Profile</a>
+      <a href="cart.html" class="btn-primary">Cart</a>
+      <a href="#" id="logout-btn" class="btn">Logout</a>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="container" id="login-form">
+    <h2>Sign In</h2>
+    <input type="email" id="login-email" placeholder="Email">
+    <input type="password" id="login-password" placeholder="Password">
+    <button onclick="login()">Sign In</button>
+    <div class="switch-link">Don't have an account? <a href="#" onclick="toggleForms()">Sign Up</a></div>
+  </div>
+
+  <div class="container" id="signup-form" style="display:none;">
+    <h2>Sign Up</h2>
+    <input type="text" id="signup-name" placeholder="Full Name">
+    <input type="email" id="signup-email" placeholder="Email">
+    <input type="password" id="signup-password" placeholder="Password">
+    <button onclick="signup()">Sign Up</button>
+    <div class="switch-link">Already have an account? <a href="#" onclick="toggleForms()">Sign In</a></div>
+  </div>
+
+  <script>
+    // Toggle forms
+    function toggleForms() {
+      document.getElementById('login-form').style.display = 
+        document.getElementById('login-form').style.display === 'none' ? 'block' : 'none';
+      document.getElementById('signup-form').style.display = 
+        document.getElementById('signup-form').style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Sign Up
+    function signup() {
+      const name = document.getElementById('signup-name').value;
+      const email = document.getElementById('signup-email').value;
+      const password = document.getElementById('signup-password').value;
+
+      if(!name || !email || !password){
+        alert('Please fill all fields!');
+        return;
+      }
+
+      // Save user in localStorage
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+      if(users.some(u => u.email === email)){
+        alert('User already exists!');
+        return;
+      }
+      users.push({ name, email, password });
+      localStorage.setItem('users', JSON.stringify(users));
+      alert('Signup successful! Please login.');
+      toggleForms();
+    }
+
+    // Login
+    function login() {
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if(user){
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        alert('Login successful!');
+        updateNavbar();
+      } else {
+        alert('Invalid email or password!');
+      }
+    }
+
+    // Update Navbar after login
+    function updateNavbar(){
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      if(currentUser){
+        document.getElementById('auth-buttons').style.display = 'none';
+        document.getElementById('profile-buttons').style.display = 'flex';
+      } else {
+        document.getElementById('auth-buttons').style.display = 'flex';
+        document.getElementById('profile-buttons').style.display = 'none';
+      }
+    }
+
+    // Logout
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      localStorage.removeItem('currentUser');
+      updateNavbar();
+      alert('Logged out successfully!');
+    });
+
+    // Check login on page load
+    window.onload = updateNavbar;
+  </script>
+</body>
+</html>
